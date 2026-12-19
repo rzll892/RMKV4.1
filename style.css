@@ -1,0 +1,85 @@
+/* Token warna: terang dan gelap mengikuti pengaturan perangkat */
+:root{--bg:#f3f1f2;--panel:#fff;--ink:#1c1417;--mute:#6f6267;--line:#ddd5d8;--acc:#b3162a;--accink:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0709;--panel:#1a0f12;--ink:#f3e9e6;--mute:#a08f93;--line:#34222a;--acc:#ff4d5e;--accink:#1a0508;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e0709;--panel:#1a0f12;--ink:#f3e9e6;--mute:#a08f93;--line:#34222a;--acc:#ff4d5e;--accink:#1a0508;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Instrument Sans",system-ui,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
+.top{display:flex;align-items:center;gap:12px;padding:10px 14px}
+h1{font:italic 600 22px/1 "Playfair Display",Georgia,serif;margin:0;display:flex;align-items:center;gap:8px}
+.v{font:600 12px "Instrument Sans",sans-serif;font-style:normal;background:var(--acc);color:var(--accink);padding:3px 8px;border-radius:99px}
+.top p{display:none;margin:0;color:var(--mute)}
+.app{max-width:1100px;margin:auto}
+/* Pratinjau menempel di atas agar tetap terlihat saat mengatur */
+.stage-col{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:6px 14px 8px}
+.stage{background:#000;border-radius:12px;overflow:hidden;display:flex;justify-content:center;border:1px solid var(--line)}
+canvas{display:block;max-width:100%;max-height:36vh;width:auto;height:auto}
+.tr{display:flex;align-items:center;gap:10px;margin-top:8px}
+.tr input{flex:1;min-width:0;height:32px;accent-color:var(--acc)}
+#tm{font-variant-numeric:tabular-nums;color:var(--mute);min-width:80px;text-align:right;font-size:12.5px}
+.ctl{padding:6px 14px 20px}
+/* Navigasi tab: di bawah layar pada ponsel */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;gap:4px;background:var(--panel);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabs button{flex:1;min-height:48px;border:0;border-radius:10px;background:transparent;color:var(--mute);font:inherit;font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--acc);background:color-mix(in srgb,var(--acc) 13%,transparent)}
+.panel[hidden]{display:none}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font:600 16px "Instrument Sans",sans-serif;margin:0 0 10px}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+input[type=text],textarea,select{width:100%;min-height:46px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px}
+textarea{min-height:170px;resize:vertical;line-height:1.45}
+input[type=file]{width:100%;font-size:14px;color:var(--mute);padding:6px 0}
+input[type=range].fw{width:100%;height:32px;accent-color:var(--acc)}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+.row{display:flex;gap:10px}.row>div{flex:1;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;cursor:pointer}
+.chip{min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px;border-radius:99px}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.sw{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);padding:0}
+.sw[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}
+.pill,.cta{border:0;background:var(--acc);color:var(--accink);font-weight:600}
+.pill{min-height:44px;min-width:84px;border-radius:99px;padding:0 18px}
+.cta{width:100%;min-height:54px;border-radius:12px;font-size:17px}
+.ghost{width:100%;min-height:46px;margin-top:10px;background:transparent;border:1px solid var(--acc);color:var(--acc);border-radius:10px;padding:8px;font-weight:600}
+.cta:disabled,.pill:disabled{opacity:.5;cursor:default}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--ink);font-size:15px;margin:4px 0 0}
+.ck input{width:22px;height:22px;accent-color:var(--acc)}
+progress{width:100%;height:10px;margin-top:12px;accent-color:var(--acc)}
+#st{font-size:14px;color:var(--mute);margin:8px 0 0;min-height:20px}
+#rv{width:100%;max-height:50vh;margin-top:10px;border-radius:10px;background:#000}
+.er{display:grid;grid-template-columns:24px minmax(0,1fr) 88px;gap:6px 8px;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:14px}
+.er span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 0}
+.er select{grid-column:2/4}
+.er input,.er select{min-height:42px;font-size:15px;padding:6px 10px}
+.busy .panel:not(#p-ekspor){pointer-events:none;opacity:.55}
+@media(min-width:900px){
+ body{padding-bottom:24px}
+ .top p{display:block}
+ .top{max-width:1100px;margin:auto;padding:16px}
+ .app{display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:20px;padding:0 16px;align-items:start}
+ .stage-col{top:12px;padding:0}
+ canvas{max-height:72vh}
+ .ctl{padding:0}
+ .tabs{position:static;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:4px}
+}
+
+/* Mode posisi */
+canvas{touch-action:none}
+.stage{position:relative}
+.ovl{position:absolute;top:8px;right:8px;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.5);color:#fff;font-weight:600;font-size:14px}
+.ovl[aria-pressed=true]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.mvbar{margin-top:8px}
+#mvsel,#mvpad{display:flex;gap:6px}
+#mvpad{margin-top:6px}
+.mvbar button{flex:1;min-height:44px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;font-size:15px;padding:0 6px;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.mvbar button[aria-pressed=true]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.stage-col.mvon canvas{max-height:26vh}
+@media(min-width:900px){.stage-col.mvon canvas{max-height:72vh}}
+
+/* Kecocokan baris dari Auto sinkron */
+.er b.lo{color:#e5484d}
+.er b.mid{color:#d9921a}
+
+/* Editor gelombang */
+#wvc{display:block;width:100%;height:150px;background:var(--bg);border:1px solid var(--line);border-radius:10px;touch-action:pan-y}
